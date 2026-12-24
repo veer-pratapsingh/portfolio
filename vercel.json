@@ -6,7 +6,7 @@
   "redirects": [
     {
       "source": "/research",
-      "destination": "https://v-and-i-portfolio.vercel.app/research",
+      "destination": "https://sivave.vercel.app/",
       "permanent": false
     }
   ]

@@ -263,7 +263,7 @@ function getContent(t: Translate) {
 const email = "veerrpratapsingh@gmail.com";
 const github = "https://github.com/veer-pratapsingh";
 const linkedin = "https://www.linkedin.com/in/veer-pratap-singh07/";
-const studio = "https://v-and-i-portfolio.vercel.app/";
+const studio = "https://sivave.vercel.app/";
 const orange = "#ff5500";
 const ink = "#0b0b0b";
 
@@ -503,10 +503,10 @@ export function Portfolio({ lang }: { lang: Lang }) {
           </ul>
 
           <div className="work-more">
-            <a className="see-more" href={studio} target="_blank" rel="noreferrer">
-              {t("See my studio work with Inderpreet", "Meine Studio-Arbeit mit Inderpreet")} <Arrow />
+            <a className="see-more" href={t(`${studio}en`, studio)} target="_blank" rel="noreferrer">
+              {t("See my studio work at Sivave", "Meine Studio-Arbeit bei Sivave")} <Arrow />
             </a>
-            <p>{t("Websites for hotels, bars and small businesses.", "Websites für Hotels, Bars und kleine Unternehmen (auf Englisch).")}</p>
+            <p>{t("Websites, design and content for businesses in every industry, from hotels and healthcare to logistics and software.", "Websites, Design und Content für Unternehmen jeder Branche, von Hotellerie und Gesundheit bis Logistik und Software.")}</p>
           </div>
         </section>
 
@@ -601,7 +601,7 @@ export function Portfolio({ lang }: { lang: Lang }) {
 
       <footer className="footer">
         <span>© 2026 Veer Pratap Singh</span>
-        <a href={studio} target="_blank" rel="noreferrer">{t("V+I studio", "V+I Studio")} <Arrow /></a>
+        <a href={t(`${studio}en`, studio)} target="_blank" rel="noreferrer">Sivave <Arrow /></a>
         <a href="#top">{t("Back to top", "Nach oben")} <Arrow direction="up" /></a>
       </footer>
     </>

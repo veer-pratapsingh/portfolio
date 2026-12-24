@@ -83,13 +83,13 @@ test("server-renders the personal portfolio", async () => {
     "https://github.com/veer-pratapsingh/HCAI-fairness-recsys",
     "https://github.com/veer-pratapsingh/airline-satisfaction-mlops",
     "https://www.linkedin.com/in/veer-pratap-singh07/",
-    "https://v-and-i-portfolio.vercel.app/",
+    "https://sivave.vercel.app/en",
   ]) {
     assert.match(html, new RegExp(url.replaceAll(".", "\\.")));
   }
 
-  // The joint studio site lives on its own link now.
-  assert.doesNotMatch(html, /We build brands|Hotel ElbRivera|Our research/);
+  // The studio site lives on its own link now.
+  assert.doesNotMatch(html, /We build brands|Hotel ElbRivera|Our research|V\+I|v-and-i|Inderpreet/);
 });
 
 test("serves a complete German version at /de", async () => {
@@ -109,6 +109,7 @@ test("serves a complete German version at /de", async () => {
   }
   assert.match(en, /<a href="\/de"/);
   assert.match(de, /<a href="\/" hrefLang="en"/);
+  assert.match(de, /href="https:\/\/sivave\.vercel\.app\/"/);
   assert.match(de, /href="\/Veer_Pratap_Singh_CV_DE\.pdf" download=""/);
   await access(new URL("../public/Veer_Pratap_Singh_CV_DE.pdf", import.meta.url));
 });
@@ -125,7 +126,7 @@ test("keeps personal metadata and forwards the old research link", async () => {
   const { redirects } = JSON.parse(vercel);
   assert.deepEqual(redirects[0], {
     source: "/research",
-    destination: "https://v-and-i-portfolio.vercel.app/research",
+    destination: "https://sivave.vercel.app/",
     permanent: false,
   });
 });

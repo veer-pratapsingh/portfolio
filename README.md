@@ -6,8 +6,8 @@ Magdeburg.
 
 **Live site:** [veer-pratap-singh-portfolio.vercel.app](https://veer-pratap-singh-portfolio.vercel.app)
 
-The hospitality web studio work with Inderpreet Singh (V+I) lives on its own
-site: [v-and-i-portfolio.vercel.app](https://v-and-i-portfolio.vercel.app).
+The studio work (Sivave) lives on its own site:
+[sivave.vercel.app](https://sivave.vercel.app).
 The old `/research` link on this domain forwards there (see `vercel.json`).
 
 ## Selected work
