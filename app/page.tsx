@@ -5,14 +5,14 @@ import { Letters } from "./letters";
 import { PixelTransition } from "./pixel-transition";
 
 // Content follows the curated "Selected work" on the GitHub profile and the generic CV.
-// Live demos and the biogas simulator get a full-width panel; the rest are listed in the index.
+// Live demos and projects with a walkthrough video get a full-width panel; the rest are listed in the index.
 const featured = [
   {
     title: "AFS In-line Spectroscopy Assistant",
     type: "National AI Hackathon 2026",
     stack: "Python, LangGraph, FAISS, FastAPI, React",
     description:
-      "A four-agent LangGraph system (Clarifier, ReAct Researcher, Writer, Critic) turns a customer’s process description into a cited technical assessment. Hybrid FAISS + BM25 retrieval with page-level citations and an LLM critic for verification; shipped full-stack with FastAPI streaming on Render, React and TypeScript on Vercel, and Supabase login.",
+      "A four-agent LangGraph system (Clarifier, ReAct Researcher, Writer, Critic) turns a customer’s process description into a cited technical assessment. Hybrid FAISS + BM25 retrieval with page-level citations and an LLM critic for verification; shipped full-stack with FastAPI streaming on Render, React and TypeScript on Vercel, and Supabase login. The demo needs a sign-in, so email me for access; its server can take up to a minute to wake up.",
     image: "afs-national-ai-hackathon",
     url: "https://afsnationalaihackathon.vercel.app/",
     code: "https://github.com/Adarshpandey2003/afs_national_ai_hackathon",
@@ -23,6 +23,56 @@ const featured = [
       { value: "728", label: "Valid citations" },
       { value: "0", label: "Unsupported numbers" },
       { value: "2–4 min", label: "Per cited assessment" },
+    ],
+  },
+  {
+    title: "Time Is Brain",
+    type: "MedTech & More Hackathon 2026",
+    stack: "Python, FastAPI, React, MedGemma",
+    description:
+      "A decision aid for stroke emergencies in Saxony-Anhalt, from the 112 call to the hospital door. Whisper and MedGemma run locally to turn the call into facts; a deterministic routing engine then picks the hospital and explains why, and the pre-alert is encrypted for that hospital only. A team of five built it end to end in three days; I worked mainly on ML, the frontend and the pitch. Synthetic data only; a prototype, not a medical device.",
+    image: "time-is-brain",
+    // Runs on local models, so there is no public demo; see the note on the biogas simulator.
+    video: "https://drive.google.com/file/d/1WXhPEXHK6N9zvPswX1BCP9rt7cYsaRf6/view?usp=sharing",
+    code: "https://github.com/Adarshpandey2003/team-tiramisu",
+    badge: "Demo video",
+    gallery: [
+      {
+        image: "time-is-brain/dispatch",
+        label: "Dispatch",
+        caption: "The 112 call is transcribed live, and stroke signs, timing and address fill in.",
+        alt: "Dispatch screen with a call transcript, extracted stroke signs and a map",
+      },
+      {
+        image: "time-is-brain/crew-app",
+        label: "Crew app",
+        caption: "The Android app: alarm, navigation, stroke score, route and an on-device assistant.",
+        alt: "Five phone screens of the ambulance crew app, from the alarm to the case assistant",
+      },
+      {
+        image: "time-is-brain/routing",
+        label: "Routing decision",
+        caption: "One case near Salzwedel: flying direct reaches thrombectomy 90 minutes sooner.",
+        alt: "Map of Saxony-Anhalt comparing the nearest stroke unit with a direct flight to Magdeburg",
+      },
+      {
+        image: "time-is-brain/prealert",
+        label: "Hospital pre-alert",
+        caption: "The receiving hospital sees the arrival time, stroke score and what to prepare.",
+        alt: "Hospital screen with an arrival countdown, a stroke score of 7 of 9 and a checklist",
+      },
+      {
+        image: "time-is-brain/ciphertext",
+        label: "Privacy",
+        caption: "Every other hospital sees only ciphertext.",
+        alt: "Another hospital’s screen showing a padlock and an unreadable, encrypted pre-alert",
+      },
+      {
+        image: "time-is-brain/results",
+        label: "Results",
+        caption: "Median time to thrombectomy fell by 33 minutes across 61 simulated large-vessel strokes, compared with always going to the nearest stroke unit.",
+        alt: "Evaluation on 208 synthetic cases: 33 minutes less to thrombectomy, no missed treatment windows",
+      },
     ],
   },
   {
@@ -42,7 +92,7 @@ const featured = [
     type: "Team project · OVGU 2026",
     stack: "Unity 6, C#, process simulation",
     description:
-      "A walkable 3D biogas plant that teaches anaerobic digestion. A narrated tour leads through six stations: choose a feedstock, prepare the slurry, set the digester, store the gas, separate the digestate and turn biogas into power and heat. Every setting changes the estimated gas output live.",
+      "A walkable 3D biogas plant that teaches anaerobic digestion. A narrated tour leads through six stations: choose a feedstock, prepare the slurry, set the digester, store the gas, separate the digestate and turn biogas into power and heat. Every setting changes the estimated gas output live. In a team of six, I built the Unity application and the 3D models.",
     image: "biogas-simulator",
     // A Windows app with no public demo: the panel opens a walkthrough video instead, and
     // screenshots replace the demo links. Not named `url`, so capture-previews.mjs skips it.
@@ -133,7 +183,7 @@ const experience = [
     role: "Software Engineer",
     company: "Swaja Robotics",
     period: "Jul 2024 – Sep 2025",
-    text: "Real-time MQTT pipelines in Python and SQL for 100+ connected devices, a home-automation platform on Raspberry Pi (Python, Electron, REST APIs, PostgreSQL), and Power BI and Tableau dashboards that improved monitoring efficiency by 30%.",
+    text: "In India, then remote from Germany from April 2025: real-time MQTT pipelines in Python and SQL for 100+ connected devices, a home-automation platform on Raspberry Pi (Python, Electron, REST APIs, PostgreSQL), and Power BI and Tableau dashboards that improved monitoring efficiency by 30%.",
   },
   {
     role: "Team Lead",
@@ -203,6 +253,10 @@ const toolbox = [
   { label: "Languages", items: "English (C1) · German (A2, improving) · Hindi (native)" },
 ];
 
+const navLinks = ["Work", "Experience", "About", "Contact"].map((label) => (
+  <a key={label} href={`#${label.toLowerCase()}`}>{label}</a>
+));
+
 const email = "veerrpratapsingh@gmail.com";
 const contactHref = `mailto:${email}?subject=Hello%20Veer`;
 const cvHref = "/Veer_Pratap_Singh_CV.pdf";
@@ -238,10 +292,7 @@ export default function Home() {
           Veer Pratap Singh
         </a>
         <nav aria-label="Primary navigation">
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+          {navLinks}
         </nav>
       </header>
       {/* Outside the blended header so it stays orange over every section. */}
@@ -249,6 +300,10 @@ export default function Home() {
         Download CV <Arrow direction="down" />
       </a>
       <HeaderTone />
+      {/* Phones hide the header links; this bar sits outside the blended header so it can be solid. */}
+      <nav className="mobile-nav" aria-label="Primary navigation">
+        {navLinks}
+      </nav>
 
       <main>
         <section className="hero" id="top">
@@ -304,7 +359,7 @@ export default function Home() {
                 aria-label={
                   project.url
                     ? `Open the live demo of ${project.title}`
-                    : `Watch a walkthrough video of the ${project.title}`
+                    : `Watch the ${project.title} video`
                 }
               >
                 <img
@@ -358,10 +413,10 @@ export default function Home() {
               ) : (
                 <div className="feature-body">
                   <p>{project.description}</p>
-                  {project.url && (
+                  {project.code && (
                     <div className="feature-links">
-                      <a className="text-link" href={project.url} target="_blank" rel="noreferrer">
-                        Live demo <Arrow />
+                      <a className="text-link" href={project.url ?? project.video} target="_blank" rel="noreferrer">
+                        {project.url ? "Live demo" : "Demo video"} <Arrow />
                       </a>
                       <a className="text-link" href={project.code} target="_blank" rel="noreferrer">
                         Code <Arrow />
@@ -463,7 +518,7 @@ export default function Home() {
               <span>From raw data</span> <span>to a monitored</span> <span>service.</span>
             </p>
             <p>
-              Before my master’s I spent 15 months as a software engineer at Swaja Robotics,
+              I spent 15 months as a software engineer at Swaja Robotics,
               building data pipelines for 100+ connected devices. I’m open to working-student
               (Werkstudent) roles in AI, data, cloud and full-stack engineering, starting now.
             </p>

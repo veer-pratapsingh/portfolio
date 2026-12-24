@@ -33,15 +33,18 @@ test("server-renders the personal portfolio", async () => {
   assert.match(html, /Open to Werkstudent roles/);
   assert.match(html, /I build AI that ships/);
 
-  // Two live-demo panels, the biogas simulator panel and four indexed projects.
-  assert.equal((html.match(/<article class="feature"/g) ?? []).length, 3);
+  // Two live-demo panels, two video panels (Time Is Brain, biogas) and four indexed projects.
+  assert.equal((html.match(/<article class="feature"/g) ?? []).length, 4);
   assert.equal((html.match(/class="index-row"/g) ?? []).length, 4);
 
-  // The simulator has no public demo: its panel opens the walkthrough video on Google Drive,
-  // six screenshots replace the demo links, and the page itself embeds no video.
+  // Time Is Brain and the simulator have no public demo: their panels open a video on Google
+  // Drive, six screenshots each stand in for the demo, and the page itself embeds no video.
+  assert.match(html, /Time Is Brain/);
+  assert.match(html, /href="https:\/\/drive\.google\.com\/file\/d\/1WXhPEXHK6N9zvPswX1BCP9rt7cYsaRf6\/view/);
+  assert.match(html, /href="https:\/\/github\.com\/Adarshpandey2003\/team-tiramisu"/);
   assert.match(html, /Smart Biogas Plant Simulator/);
   assert.match(html, /href="https:\/\/drive\.google\.com\/file\/d\/1XJvr3XGzMu6auL3XcvDhj-LL_fNnRuxe\/view/);
-  assert.equal((html.match(/<figure>/g) ?? []).length, 6);
+  assert.equal((html.match(/<figure>/g) ?? []).length, 12);
   assert.doesNotMatch(html, /<video|My part|feature-facts/);
 
   // Every preview image the page references is in public/.
@@ -58,6 +61,13 @@ test("server-renders the personal portfolio", async () => {
   assert.match(html, /schubKI Founders’ Award/);
   assert.match(html, /One of two winning teams among 63/);
   assert.equal((html.match(/class="pixel-transition"/g) ?? []).length, 2);
+
+  // Phones hide the header links, so a second bar repeats all four.
+  assert.match(html, /class="mobile-nav"/);
+  for (const id of ["work", "experience", "about", "contact"]) {
+    assert.match(html, new RegExp(`id="${id}"`));
+    assert.ok((html.match(new RegExp(`href="#${id}"`, "g")) ?? []).length >= 2, id);
+  }
 
   // A short intro plays on load; X is gone because it isn't used.
   assert.match(html, /class="loader"/);

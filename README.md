@@ -13,6 +13,7 @@ The old `/research` link on this domain forwards there (see `vercel.json`).
 ## Selected work
 
 - [AFS In-line Spectroscopy Assistant](https://afsnationalaihackathon.vercel.app/) ([code](https://github.com/Adarshpandey2003/afs_national_ai_hackathon))
+- [Time Is Brain](https://github.com/Adarshpandey2003/team-tiramisu) (MedTech & More Hackathon 2026 team project; video and screenshots on the site)
 - [md forge](https://md-forge-teal.vercel.app/) ([code](https://github.com/veer-pratapsingh/md-forge))
 - Smart Biogas Plant Simulator (Unity 6 team project; screenshots on the site)
 - [Fairness in LLM-based learning recommendation](https://github.com/veer-pratapsingh/HCAI-fairness-recsys)
@@ -60,7 +61,8 @@ node tools/capture-previews.mjs md-forge   # just one
 The biogas simulator is a Windows app with no web demo, so its panel
 (`biogas-simulator-*.webp`) and gallery (`public/projects/biogas/`) are in-app
 screenshots from the Unity project's `Pictures` folder, and the panel links to
-the walkthrough video on Google Drive. Gallery shots are
+the walkthrough video on Google Drive. Time Is Brain works the same way
+(`time-is-brain-*.webp` and `public/projects/time-is-brain/`). Gallery shots are
 centre-cropped to 16:9 at 640 and 1280 px, for example:
 
 ```bash
