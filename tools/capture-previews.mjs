@@ -1,7 +1,7 @@
 // Captures each project's landing page and writes the responsive previews the
 // portfolio serves: public/projects/<image>-{640,1280,2000}.webp
 //
-//   node tools/capture-previews.mjs              every project in app/page.tsx
+//   node tools/capture-previews.mjs              every project in app/portfolio.tsx
 //   node tools/capture-previews.mjs crickroo     only the named previews
 //
 // Needs Chrome or Edge installed; set CHROME_PATH if it lives somewhere unusual.
@@ -50,12 +50,12 @@ const tidyPage = `(() => {
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function readProjects() {
-  const source = await readFile(path.join(root, "app", "page.tsx"), "utf8");
+  const source = await readFile(path.join(root, "app", "portfolio.tsx"), "utf8");
   const projects = [...source.matchAll(/image: "([^"]+)",\s+url: "([^"]+)"/g)].map(
     ([, image, url]) => ({ image, url }),
   );
   if (projects.length === 0) {
-    throw new Error("No `image` + `url` pairs found in app/page.tsx");
+    throw new Error("No `image` + `url` pairs found in app/portfolio.tsx");
   }
   return projects;
 }

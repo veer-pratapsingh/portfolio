@@ -905,6 +905,12 @@ a.index-row:hover .index-cta {
   color: var(--accent);
 }
 
+/* Room for the dots on German capitals (Ä, Ö, Ü). */
+:lang(de) .contact h2,
+:lang(de) .statement-text {
+  line-height: 1.12;
+}
+
 .contact h2 em,
 .contact-links .contact-cv {
   color: var(--accent);
@@ -1215,6 +1221,12 @@ a.index-row:hover .index-cta {
     display: inline-flex;
     align-items: center;
     min-height: 3rem;
+  }
+
+  /* The two-letter language link still needs a finger-sized target. */
+  .mobile-nav a:last-child {
+    min-width: 2.75rem;
+    justify-content: flex-end;
   }
 
   /* Keeps the end of the footer clear of the bar. */

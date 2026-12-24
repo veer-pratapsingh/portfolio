@@ -21,6 +21,12 @@ The old `/research` link on this domain forwards there (see `vercel.json`).
 - [Focus Guardian](https://github.com/veer-pratapsingh/focus-guardian)
 - [Sign-language detection](https://github.com/veer-pratapsingh/Final-Year-Project-Sign-Language-Detection)
 
+## Languages
+
+English is served at `/` and German at `/de`. Both render `app/portfolio.tsx`, where every
+text is written as `t("English", "Deutsch")`; change both when you edit one. Each language
+has its own CV PDF.
+
 ## Built with
 
 - Next.js 16 and React 19, TypeScript
@@ -28,8 +34,9 @@ The old `/research` link on this domain forwards there (see `vercel.json`).
 - Plain CSS: scroll-linked progress bar and text reveal, reduced-motion support
 - `app/pixel-transition.tsx`: canvas pixel-and-glyph dissolve between sections;
   `app/header-tone.tsx` keeps the inverting header readable over orange
-- `public/Veer_Pratap_Singh_CV.pdf`: the downloadable CV, a copy of the generic
-  CV from the job-application folder; replace it when the CV changes
+- `public/Veer_Pratap_Singh_CV.pdf` and `Veer_Pratap_Singh_CV_DE.pdf`: the downloadable
+  CVs, copies of the generic English and German CVs from the job-application folder;
+  replace them when the CVs change
 
 ## Local development
 
@@ -50,7 +57,7 @@ npm run build:vercel
 
 Live-demo panels use a 1440×900 capture of each site, saved in three widths as
 `public/projects/<image>-640.webp`, `-1280.webp` and `-2000.webp`. After adding
-a project with `image` and `url` to `featured` in `app/page.tsx` (or when a site
+a project with `image` and `url` to `featured` in `app/portfolio.tsx` (or when a site
 changes), regenerate them with Chrome or Edge installed:
 
 ```bash

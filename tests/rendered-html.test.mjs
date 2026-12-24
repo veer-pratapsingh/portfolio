@@ -92,9 +92,30 @@ test("server-renders the personal portfolio", async () => {
   assert.doesNotMatch(html, /We build brands|Hotel ElbRivera|Our research/);
 });
 
+test("serves a complete German version at /de", async () => {
+  const [en, de] = await Promise.all(["/", "/de"].map(async (path) => (await render(path)).text()));
+  assert.match(en, /<html lang="en"/);
+  assert.match(de, /<html lang="de"/);
+
+  for (const text of ["KI- &amp; Full-Stack-Entwickler", "Offen für Werkstudentenstellen", "Berufserfahrung", "Leitstelle", "Deutsch A2"]) {
+    assert.ok(de.includes(text), text);
+  }
+  // No English copy leaks into the German page.
+  assert.doesNotMatch(de, /Selected work|Download CV|Scroll to explore|A decision aid|Real-time/);
+
+  // Same projects and links in both; the pages link to each other and to their own CV.
+  for (const marker of [/<article class="feature"/g, /class="index-row"/g, /<figure>/g, /github\.com\//g]) {
+    assert.equal((de.match(marker) ?? []).length, (en.match(marker) ?? []).length, String(marker));
+  }
+  assert.match(en, /<a href="\/de"/);
+  assert.match(de, /<a href="\/" hrefLang="en"/);
+  assert.match(de, /href="\/Veer_Pratap_Singh_CV_DE\.pdf" download=""/);
+  await access(new URL("../public/Veer_Pratap_Singh_CV_DE.pdf", import.meta.url));
+});
+
 test("keeps personal metadata and forwards the old research link", async () => {
   const [layout, vercel] = await Promise.all([
-    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/root.tsx", import.meta.url), "utf8"),
     readFile(new URL("../vercel.json", import.meta.url), "utf8"),
   ]);
 
